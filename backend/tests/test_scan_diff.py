@@ -157,9 +157,7 @@ class TestScanDiffPdf:
         resp = await client.get("/api/v1/scans/diff/report.pdf?old=1&new=2")
         assert resp.status_code == 401
 
-    async def test_pdf_returns_404_for_unknown_scan(
-        self, client: AsyncClient, auth_headers: dict
-    ):
+    async def test_pdf_returns_404_for_unknown_scan(self, client: AsyncClient, auth_headers: dict):
         resp = await client.get(
             "/api/v1/scans/diff/report.pdf?old=99997&new=99996", headers=auth_headers
         )
